@@ -199138,6 +199138,14 @@ bdr:W3KG1454:
   igQname: bdr:I3KG5207
   imgfname: I3KG52070001.jpg
   instanceQname: bdr:MW3KG1454
+bdr:W3KG1458:
+  igQname: bdr:I3KG5231
+  imgfname: I3KG52310001.jpg
+  instanceQname: bdr:MW3KG1458
+bdr:W3KG1459:
+  igQname: bdr:I3KG5232
+  imgfname: I3KG52320001.jpg
+  instanceQname: bdr:MW3KG1459
 bdr:W3KG146:
   igQname: bdr:I3KG489
   imgfname: I3KG4890001.jpg
@@ -201102,6 +201110,10 @@ bdr:W3KG742:
   igQname: bdr:I3KG2109
   imgfname: I3KG21090001.jpg
   instanceQname: bdr:MW3KG742
+bdr:W3KG743:
+  igQname: bdr:I3KG5230
+  imgfname: I3KG52300001.jpg
+  instanceQname: bdr:MW3KG743
 bdr:W3KG745:
   igQname: bdr:I3KG2110
   imgfname: I3KG21100001.jpg

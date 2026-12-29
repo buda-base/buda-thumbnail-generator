@@ -140,6 +140,18 @@ def findBestThumbnailIdxImage(igLname, imageList, tbrcintroimages):
             return i
     return tbrcintroimages
 
+def isPortraitInsert(images):
+    # A portrait slip can precede a run of wide manuscript leaves (e.g. W8LS16389).
+    # Keep the first scan if the next three pages don't agree or dimensions are missing.
+    if len(images) < 4:
+        return False
+    for image in images:
+        for dim in (image.get("width"), image.get("height")):
+            if not isinstance(dim, (int, float)) or dim <= 0:
+                return False
+    return (images[0]["width"] < images[0]["height"] and
+            all(image["width"] > MAX_RATIO * image["height"] for image in images[1:]))
+
 def findBestThumbnailIdxService(igLname, imageList, tbrcintroimages):
     print(imageList)
     if len(imageList) == 0:
@@ -150,9 +162,11 @@ def findBestThumbnailIdxService(igLname, imageList, tbrcintroimages):
         if len(imageList) < 9:
             return 2
         return 8
-    # if there's a very big image, use it as thumbnail
-    for i in range(tbrcintroimages, min(len(imageList)-1, 20)):
+    end = min(len(imageList)-1, 20)
+    for i in range(tbrcintroimages, end):
         if "size" not in imageList[i]:
+            if i+1 < end and "size" not in imageList[i+1] and isPortraitInsert(imageList[i:i+4]):
+                return i+1
             return i
     # this branch is pretty unlikely...
     return -1
@@ -478,9 +492,10 @@ def forceRefresh(csvpath):
         yaml.dump(missinglists, stream, Dumper=yaml_dumper)
 
 
-#mainIiif("W1KG5950")
-mainIiif()
-#forceRefresh("rederive.csv")
+if __name__ == "__main__":
+    #mainIiif("W1KG5950")
+    mainIiif()
+    #forceRefresh("rederive.csv")
 
 def testThgen():
     for imgfilename in ["test/femc.jpeg", "test/modern.jpeg", "test/08860003.tif"]:
